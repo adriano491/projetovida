@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Futuro com a Matemática</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #000; /* PRETO PURO */
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      font-size: 34px;
+      color: #3b82f6;
+    }
+
+    .container {
+      width: 95%;
+      max-width: 900px;
+      background: #0a0a0a;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.9);
+      border: 1px solid #111;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 10px;
+      background: #111;
+      border: 1px solid #1f1f1f;
+      transition: 0.25s;
+    }
+
+    .tab:hover {
+      background: #1a1a1a;
+    }
+
+    .tab.active {
+      background: #2563eb;
+      color: white;
+      font-weight: 600;
+    }
+
+    .content {
+      display: none;
+      animation: fade 0.3s ease;
+    }
+
+    .content.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from {opacity: 0; transform: translateY(5px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .card {
+      background: #0f0f0f;
+      padding: 25px;
+      border-radius: 14px;
+      border: 1px solid #1a1a1a;
+    }
+
+    h2 {
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 5px 0;
+      color: #d1d5db;
+    }
+
+    .timer {
+      margin-top: 15px;
+      font-size: 26px;
+      font-weight: bold;
+      color: #3b82f6;
+    }
+
+    @media (max-width: 600px) {
+      .tabs {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>📊 Meu Futuro com a Matemática</h1>
+
+  <div class="container">
+
+    <div class="tabs">
+      <div class="tab active" onclick="openTab(0)">🎓 Faculdade</div>
+      <div class="tab" onclick="openTab(1)">📚 Colégio</div>
+      <div class="tab" onclick="openTab(2)">💼 Emprego</div>
+    </div>
+
+    <div class="content active">
+      <div class="card">
+        <h2>Faculdade</h2>
+        <p>Objetivo: Entrar em uma faculdade</p>
+        <p>Prazo: 31/12/2026</p>
+        <div class="timer" id="timer1"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="card">
+        <h2>Colégio</h2>
+        <p>Objetivo: Concluir o ensino médio</p>
+        <p>Prazo: 31/12/2026</p>
+        <div class="timer" id="timer2"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="card">
+        <h2>Emprego</h2>
+        <p>Objetivo: Conseguir um emprego estável</p>
+        <p>Prazo: 31/12/2026</p>
+        <div class="timer" id="timer3"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function openTab(index) {
+      const tabs = document.querySelectorAll(".tab");
+      const contents = document.querySelectorAll(".content");
+
+      tabs.forEach(tab => tab.classList.remove("active"));
+      contents.forEach(content => content.classList.remove("active"));
+
+      tabs[index].classList.add("active");
+      contents[index].classList.add("active");
+    }
+
+    function startCountdown(id, targetDate) {
+      function updateTimer() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+          document.getElementById(id).innerHTML = "Tempo encerrado!";
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((distance / 1000 / 60) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        document.getElementById(id).innerHTML =
+          `${days}d ${hours}h ${minutes}m ${seconds}s`;
+      }
+
+      updateTimer(); // 🔥 mostra imediatamente
+      setInterval(updateTimer, 1000);
+    }
+
+    const deadline = new Date("Dec 31, 2026 23:59:59").getTime();
+
+    startCountdown("timer1", deadline);
+    startCountdown("timer2", deadline);
+    startCountdown("timer3", deadline);
+  </script>
+
+</body>
+</html>
